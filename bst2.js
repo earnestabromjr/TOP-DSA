@@ -8,13 +8,13 @@ class Node {
     return this.left;
   }
   getRight() {
-    return this.Right;
+    return this.right;
   }
 }
 
-class Tree {
-  constructor() {
-    this.root = null;
+export class Tree {
+  constructor(array) {
+    this.root = this.buildTree(array);
   }
 
   buildTree(array) {
@@ -39,23 +39,6 @@ class Tree {
     }
 
     return root;
-  }
-
-  prettyPrint(node, prefix = "", isLeft = true) {
-    if (node === null) {
-      return;
-    }
-    if (node.right !== null) {
-      this.prettyPrint(
-        node.right,
-        `${prefix}${isLeft ? "│   " : "    "}`,
-        false,
-      );
-    }
-    console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-    if (node.left !== null) {
-      this.prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-    }
   }
 
   includes(value) {
@@ -99,20 +82,45 @@ class Tree {
     }
   }
 
-  delete(value) {
-    let current = this.root;
-
-    while (current !== null) {
-      this._deleteNode;
-    }
+  deleteItem(value) {
+    this.root = this._deleteNode(this.root, value);
   }
 
   _deleteNode(node, value) {
-    if (node.left === null && node.right === null) node = null;
-    else if (node.left === null) {
-      node = node.right;
+    if (node === null) return null;
+    if (value < node.data) {
+      node.left = this._deleteNode(node.left, value);
+      return node;
+    } else if (value > node.data) {
+      node.right = this._deleteNode(node.right, value);
+      return node;
+    } else if (node.left === null) {
+      return node.right;
     } else if (node.right === null) {
-      node = node.left;
+      return node.left;
+    } else {
+      let successor = node.right;
+      while (successor.left !== null) {
+        successor = successor.left
+      }
+      node.data = successor.data;
+      node.right = this._deleteNode(node.right, successor.data);
+      return node;
     }
   }
+
 }
+
+const prettyPrint = (node, prefix = "", isLeft = true) => {
+  if (node === null) return;
+  if (node.right !== null) {
+    prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
+  }
+  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+  if (node.left !== null) {
+    prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
+  }
+};
+const newTree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+
+prettyPrint(newTree.root);
