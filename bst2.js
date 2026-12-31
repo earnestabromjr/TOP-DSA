@@ -45,7 +45,7 @@ export class Tree {
     let current = this.root;
 
     while (current !== null) {
-      if (value == current.data) {
+      if (value === current.data) {
         return true;
       } else if (value < current.data) {
         current = current.left;
@@ -106,6 +106,16 @@ export class Tree {
       node.data = successor.data;
       node.right = this._deleteNode(node.right, successor.data);
       return node;
+    }
+  }
+
+  levelOrderForEach(callback) {
+    if (this.root === null) return;
+    const current = this.root;
+    let queue = [current];
+    for (let head = 0; head < queue.length; queue++) {
+      const node = queue[head];
+      callback(node);
     }
   }
 
